@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cipher Arena — Sealed-Bid Duels on Encrypted State</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">⚔</div>
+        <div>
+          <h1>Cipher Arena</h1>
+          <p>Sealed-bid duels where no one — not even the chain — can see your move.</p>
+        </div>
+      </div>
+      <button id="connectBtn" class="primary">Connect wallet</button>
+    </header>
+
+    <main>
+      <section class="card" id="howCard">
+        <h2>How it works</h2>
+        <ol>
+          <li><strong>Stake.</strong> Two players stake the same Sepolia ETH.</li>
+          <li><strong>Seal your move.</strong> Bid 1–100 and pick a stance — <em>Steady</em> or <em>Bold</em> (+10 to your bid, but you lose ties). Your bid is encrypted in your browser with FHE; the plaintext never touches the chain.</li>
+          <li><strong>Homomorphic resolution.</strong> The contract compares ciphertexts and rolls an encrypted coin flip for ties — the winner is computed without decrypting anything.</li>
+          <li><strong>Verifiable reveal.</strong> Bids, stances and the coin become publicly decryptable. Anyone can check the result; the payout is verified on-chain against the KMS proof.</li>
+        </ol>
+        <p class="muted">On a transparent chain this game is impossible: the second bidder would just read the first bid and bid one higher. Here, the chain itself cannot see the bids.</p>
+      </section>
+
+      <section class="card">
+        <h2>Create a duel</h2>
+        <label>Stake (Sepolia ETH)
+          <input id="stakeInput" type="number" min="0.001" step="0.001" value="0.01" />
+        </label>
+        <button id="createBtn" class="primary" disabled>Create match</button>
+        <p class="muted" id="createHint">Connect your wallet on Sepolia to play.</p>
+      </section>
+
+      <section class="card">
+        <h2>Arena board</h2>
+        <button id="refreshBtn">Refresh matches</button>
+        <div id="matchList" class="match-list"></div>
+      </section>
+
+      <section class="card" id="matchCard" hidden>
+        <h2 id="matchTitle">Match</h2>
+        <div id="matchBody"></div>
+      </section>
+
+      <section class="card">
+        <h2>Your winnings</h2>
+        <p>Pending withdrawal: <strong id="pendingOut">—</strong></p>
+        <button id="withdrawBtn" class="primary" disabled>Withdraw</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built on the Zama Protocol (FHEVM) · Sepolia testnet · Bids are FHE ciphertexts; outcomes are KMS-proof verified on-chain.</p>
+    </footer>
+
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
