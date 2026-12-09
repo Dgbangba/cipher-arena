@@ -1,0 +1,35 @@
+{
+  "arena": "0x21001CD42758B82f90E8015bb3d1af3abaCb0D3b",
+  "playerA": "0x54e378572390537d3c16DE91de9B0B638c1cEcDc",
+  "playerB": "0xbcd6beCc624F3FaD9B4567E912b370699D8DEFCA",
+  "txs": {
+    "create": "0xd41a2c498c76313e548214ce50afaf12c2a82e405eedb47a0a052f85c4d19514",
+    "join": "0x9087bfa1566e4d585c1b687bb110f0b8d9b260ded7839f98f21b8addad8880e9",
+    "bidA": "0xb6b0a41758871554fba48b1597ff52e6cb211ef5194352f5640bb3e27e900e6a",
+    "bidB": "0x98aef6a2875f4fbd4c1aaba0e97ce62293e9a18e688f58c86b9bf8278dfb016f",
+    "finalize": "0xd445b0e7dc73657839e1b61b7027657354a190c434275ff0ef4a226073c865f3",
+    "withdraw": "0x20f523ab5922e73a9655c431f60e19fc534b167e0694c091637e420120648822"
+  },
+  "aclOwnBidOk": true,
+  "aclOpponentBlocked": true,
+  "revealed": {
+    "bidA": 50,
+    "bidB": 55,
+    "stA": 1,
+    "stB": 0,
+    "coin": true,
+    "winnerIsA": true
+  },
+  "reverification": {
+    "recomputedWinnerIsA": true,
+    "chainWinnerIsA": true,
+    "match": true
+  },
+  "payout": {
+    "winner": "0x54e378572390537d3c16DE91de9B0B638c1cEcDc",
+    "pendingWei": "20000000000000000",
+    "balanceDeltaWei": "19999992658150320"
+  },
+  "matchId": "1",
+  "ok": true
+}

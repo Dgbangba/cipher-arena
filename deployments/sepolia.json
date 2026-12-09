@@ -1,0 +1,8 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contract": "CipherArena",
+  "address": "0x21001CD42758B82f90E8015bb3d1af3abaCb0D3b",
+  "deployer": "0x54e378572390537d3c16DE91de9B0B638c1cEcDc",
+  "deployedAt": "2026-12-09T16:52:24.634Z"
+}

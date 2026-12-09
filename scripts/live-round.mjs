@@ -128,7 +128,15 @@ async function main() {
   log(`Finalized ${explorer(tx.hash)}`);
 
   // 5) Payout + withdraw + public re-verification
-  const m3 = await arenaA.getMatch(matchId);
+  // Poll: load-balanced RPCs can serve a pre-finalize read right after
+  // confirmation, so wait until the settled state is visible.
+  let m3;
+  for (let i = 0; i < 30; i++) {
+    m3 = await arenaA.getMatch(matchId);
+    if (Number(m3.phase) === 3 && m3.winner !== ethers.ZeroAddress) break;
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  if (Number(m3.phase) !== 3) throw new Error(`Match not settled after polling (phase ${m3.phase})`);
   const effA = bidA + (stA === 1 ? 10 : 0), effB = bidB + (stB === 1 ? 10 : 0);
   let recomputed;
   if (effA !== effB) recomputed = effA > effB;

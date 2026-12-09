@@ -9,13 +9,21 @@
 
 ## 1. Remaining steps (in order)
 
-**Status 9 Dec (Lagos):** code push + Sepolia deploy are staged and waiting on two user approvals (GitHub write card; faucet funding). Everything else is built and verified: frontend builds clean, relayer connection tested, live-round script ready (`scripts/live-round.mjs`), Sourcify verify script ready (`scripts/verify-sourcify.mjs`).
+**Status 9 Dec 2026 (updated 17:05 UTC / 18:05 Lagos):** deployed, verified, and live-round-proven on Sepolia. Demo hosting via GitHub Pages (Actions build) — URL below.
 
-1. **Approve the GitHub push** (user tap): Muse re-runs the push of the full repo to https://github.com/Dgbangba/cipher-arena (main), then pushes the built frontend to the `gh-pages` branch and enables GitHub Pages → demo at https://dgbangba.github.io/cipher-arena/.
-2. **Fund the deployer** (user tap or browser faucet): Sepolia deployer `0x54e378572390537d3c16DE91de9B0B638c1cEcDc` needs ~0.05 test ETH (Google Cloud Web3 faucet / sepoliafaucet.com). Player-2 wallet `0xbcd6beCc624F3FaD9B4567E912b370699D8DEFCA` gets topped up from the deployer on-chain.
-3. **Deploy to Sepolia** (Muse, minutes once funded): `npx hardhat run scripts/deploy.ts --network sepolia`, then Sourcify verification (keyless; Etherscan needs an API key).
-4. **Play one full live round** (Muse): `node scripts/live-round.mjs` — A bids 50 Bold vs B 55 Steady, ACL checks, KMS-proof finalize, payout, re-verification. Match ID feeds the video.
-5. **Rebuild + republish frontend** with the real `VITE_ARENA_ADDRESS` (Muse).
+**Deployment facts**
+- **Contract:** `0x21001CD42758B82f90E8015bb3d1af3abaCb0D3b` (Ethereum Sepolia)
+- **Etherscan:** https://sepolia.etherscan.io/address/0x21001CD42758B82f90E8015bb3d1af3abaCb0D3b
+- **Sourcify:** exact match verified — https://repo.sourcify.dev/11155111/0x21001CD42758B82f90E8015bb3d1af3abaCb0D3b (Blockscout + Routescan also verified via Sourcify propagation; Etherscan source display pending its daily submission quota reset)
+- **Demo:** https://dgbangba.github.io/cipher-arena/
+- **Live round (match #1, Settled):** A bid 50 Bold (effective 60) vs B bid 55 Steady (effective 55) → A wins. ACL proven live (A decrypted own bid; B blocked). Public re-verification recompute matched on-chain winner. Payout 0.02 ETH withdrawn. Txs: create `0xd41a2c498c76313e548214ce50afaf12c2a82e405eedb47a0a052f85c4d19514`, join `0x9087bfa1566e4d585c1b687bb110f0b8d9b260ded7839f98f21b8addad8880e9`, bid A `0xb6b0a41758871554fba48b1597ff52e6cb211ef5194352f5640bb3e27e900e6a`, bid B `0x98aef6a2875f4fbd4c1aaba0e97ce62293e9a18e688f58c86b9bf8278dfb016f`, finalize `0xd445b0e7dc73657839e1b61b7027657354a190c434275ff0ef4a226073c865f3`, withdraw `0x20f523ab5922e73a9655c431f60e19fc534b167e0694c091637e420120648822`. Match #0 also settled correctly on-chain (same bids, A won, payout withdrawn `0x3f72b45cd6b0e203a2fdcf89840dcc5bfc2ce17407cb7c6a6e5ce24b79608fbb`).
+- **Video shot:** open match #1 in the demo, use "Re-verify outcome from chain data".
+
+1. ~~Approve the GitHub push~~ — DONE 9 Dec: repo live at https://github.com/Dgbangba/cipher-arena; demo deploys via GitHub Actions to Pages.
+2. ~~Fund the deployer~~ — DONE 9 Dec (Google Cloud faucet, 0.05 Sepolia ETH).
+3. ~~Deploy to Sepolia~~ — DONE 9 Dec 16:57 UTC: contract above, Sourcify exact-match verified.
+4. ~~Play one full live round~~ — DONE 9 Dec: match #1 PASSED end-to-end (see facts above).
+5. ~~Rebuild + republish frontend~~ — DONE: Pages build bakes in the live contract address.
 6. **Record the 3-minute video** (you, on camera — script below) — **Sat 12 Dec**.
 7. **Post the X thread** (text below) from @donlysnow1, attach the video or link it — **Sun 13 Dec**.
 8. **Submit the form** (answers below) with repo URL, demo URL, video URL, X post URL — **Sun 13 Dec**.
@@ -91,8 +99,8 @@ Rules: real person on camera, your own voice. No AI video/voice. Speak naturally
 - **One-liner:** Sealed-bid duels where bids stay encrypted end-to-end: the winner is computed homomorphically and the payout is verified against the KMS proof on-chain.
 - **Description:** Cipher Arena is a two-player staking duel built on the Zama Protocol. Players submit bids (1–100) and stances (Steady/Bold) as FHE ciphertexts via the relayer SDK; the contract ingests them with FHE.fromExternal, clamps range homomorphically, computes effective bids and the winner with encrypted comparisons and FHE.select, and generates the tiebreak coin with FHE.randEbool at lock time. All outcome inputs are then made publicly decryptable, and finalize() releases the pot only after FHE.checkSignatures verifies the decryption proof on-chain. Pre-lock, each bid is decryptable only by its owner through the ACL. The game is impossible on a transparent chain (the second bidder would read the first bid), which is exactly the Season 5 brief.
 - **GitHub repo:** https://github.com/Dgbangba/cipher-arena
-- **Live demo (Sepolia):** https://dgbangba.github.io/cipher-arena/ (live once Pages is enabled post-deploy)
-- **Contract (Sepolia):** [CONTRACT ADDRESS — filled after deploy]
+- **Live demo (Sepolia):** https://dgbangba.github.io/cipher-arena/
+- **Contract (Sepolia):** 0x21001CD42758B82f90E8015bb3d1af3abaCb0D3b — https://sepolia.etherscan.io/address/0x21001CD42758B82f90E8015bb3d1af3abaCb0D3b (Sourcify exact-match verified)
 - **Video (3 min):** [VIDEO URL]
 - **X post:** [X POST URL]
 - **How confidentiality shapes the game:** The core mechanic — sealed bidding with a bluffing stance layer — exists only because bids are encrypted. Remove FHE and the second mover always wins; keep FHE and neither player, nor the chain, nor any observer learns a bid until the outcome is already locked and provable.
